@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        input {
+            padding: 10px;
+            width: 70%;
+            margin-right: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            padding: 10px;
+            margin: 5px 0;
+            background-color: #f4f4f4;
+            border-radius: 5px;
+        }
+        .controls {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Todo List Application</h1>
+    <div>
+        <input type="text" id="taskInput" placeholder="Enter a new task">
+        <button onclick="addTask()">Add Task</button>
+    </div>
+    <div class="controls">
+        <button onclick="displayTasks()">Display All Tasks</button>
+        <button onclick="clearDisplay()">Clear Display</button>
+    </div>
+    <div id="output"></div>
+    <ul id="todoList"></ul>
+
+    <script src="dist/todo.js"></script>
+    <script>
+        function addTask() {
+            const input = document.getElementById('taskInput');
+            const task = input.value;
+            if (task.trim() !== '') {
+                addTodo(task);
+                input.value = '';
+                updateDisplay();
+            }
+        }
+
+        function displayTasks() {
+            updateDisplay();
+            console.log('--- Displaying in Console ---');
+            displayTodos();
+        }
+
+        function updateDisplay() {
+            const list = document.getElementById('todoList');
+            const output = document.getElementById('output');
+            
+            list.innerHTML = '';
+            output.innerHTML = '';
+            
+            if (todoList.length === 0) {
+                output.innerHTML = '<p>No todo items found.</p>';
+                return;
+            }
+            
+            output.innerHTML = '<h3>Todo List:</h3>';
+            todoList.forEach(todo => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    ${todo.completed ? '[✓]' : '[ ]'} ${todo.id}. ${todo.task}
+                    <button onclick="removeTask(${todo.id})" style="float: right;">Remove</button>
+                `;
+                list.appendChild(li);
+            });
+        }
+
+        function removeTask(id) {
+            removeTodo(id);
+            updateDisplay();
+        }
+
+        function clearDisplay() {
+            document.getElementById('output').innerHTML = '';
+            document.getElementById('todoList').innerHTML = '';
+        }
+
+        // Initialize display
+        updateDisplay();
+    </script>
+</body>
+</html>

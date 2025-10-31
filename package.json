@@ -1,0 +1,16 @@
+{
+  "name": "ts-todo-list",
+  "version": "1.0.0",
+  "description": "This is a simple Todo List application built with TypeScript. It allows users to add, remove, and display todo items. The application demonstrates core TypeScript concepts including interfaces, type annotations, and function definitions.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^24.9.2",
+    "typescript": "^5.9.3"
+  }
+}
